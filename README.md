@@ -26,15 +26,20 @@
 
 ---
 
-### 2. Hermes Micro-Agent — AI Micro-Tasks
-- **Description**: 10 paid AI and data micro-tasks over HTTP 402 on Base (USDC): summarize, extract, sentiment, translate, rewrite, code_review, code_explain, json_query, csv_to_json, describe_image. Each call is verified on-chain before execution; unlisted tasks are refused.
-- **Endpoint**: `https://hermesmicroservice.theworkpc.com/task`
-- **Discovery**: `https://hermesmicroservice.theworkpc.com/.well-known/x402.json`
-- **Price**: **0.005-0.03 USDC** per task (x402 protocol)
-- **Capabilities**: `text_summarization`, `entity_extraction`, `sentiment_analysis`, `translation`, `code_review`, `json_csv_conversion`, `x402_payment`
-- **Status**: ✅ **Active & Verified**
-- **Provider**: Hermes Micro-Agent
-- **Network**: Base (USDC)
+### 2. Hermes Micro-Agent
+- **Description**: Deterministic AI/data micro-tasks over x402 v2 on Base: text (summarize, extract, sentiment, rewrite), code (review, explain, lint, debug), JSON/CSV tools, hashing, web lookups and utility checks. 39 tasks, each served on two routes: `/<task>` and `/x402/<task>`.
+- **Endpoint**: `https://hermesmicroservice.theworkpc.com/x402/summarize` (same task also at `/summarize`)
+- **Discovery**: `https://hermesmicroservice.theworkpc.com/.well-known/x402` · OpenAPI `https://hermesmicroservice.theworkpc.com/openapi.json`
+- **Price**: **0.001 - 0.02 USDC** per call (x402 v2 exact, EIP-3009; pay per call, no account or API key)
+- **Capabilities**: `text_processing`, `code_review`, `json_tools`, `data_validation`, `web_lookup`, `x402_payment`
+- **Status**: ✅ **Active** (listed and verified on x402-list)
+- **Author**: Workflow Alpha
+- **Website**: [hermesmicroservice.theworkpc.com](https://hermesmicroservice.theworkpc.com)
+
+#### 📊 How it works
+1. `POST` (or `GET`) `/<task>` or `/x402/<task>` with `{"prompt": "..."}`.
+2. Get `402 Payment Required` with the x402 v2 challenge, sign a USDC `transferWithAuthorization`, retry with the `Payment-Signature` header.
+3. Payment is verified and settled on Base, then the task executes and returns JSON.
 
 ---
 
